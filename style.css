@@ -1,0 +1,18 @@
+:root{
+    --achtergrond: #faf8f4;
+    --groen: #7d9868;
+    --groen-donker: #4e6744;
+    --tekst: #2e362c;
+}
+
+body{
+  background-color: var(--achtergrond);
+  color: var(--tekst);
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 24px;
+}
+
+h1{
+  color: var(--groen-donker);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
