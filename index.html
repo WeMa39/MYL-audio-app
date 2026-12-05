@@ -8,12 +8,27 @@
 </head>
 
 <body>
-  <h1>Mind your Life</h1>
-  <p>Welkom. Geef de code in die je van Katleen kreeg.</p>
-  <label for="code">Jouw code:</label>
-  <input id="code" type="text" placeholder="bv. ADEM-7KQ2">
-  <button>Open mijn oefeningen</button>
-  <p>Je geeft de code maar één keer in.</p>
+  <section id="scherm-code">
+    <h1>Mind your Life</h1>
+    <p>Welkom. Geef de code in die je van Katleen kreeg.</p>
+    <label for="code">Jouw code:</label>
+    <input id="code" type="text" placeholder="bv. ADEM-7KQ2">
+    <button id="open-knop">Open mijn oefeningen</button>
+    <p>Je geeft de code maar één keer in.</p>
+  </section>
+
+  <section id="scherm-oefeningen" hidden>
+    <p>Mind your Life</p>
+    <h1>Jouw oefeningen</h1>
+    <ul id="lijst">
+      <li>Buikademhaling - Trapjes</li>
+      <li>Voeten op de grond</li>
+      <li>Korte bodyscan</li>
+    </ul>
+    <p>Jouw code: <span id="toon-code"></span></p>
+    <button id="wijzig-knop">Code wijzigen</button>
+  </section>
+
   <script src="app.js"></script>
 </body>
 </html>
