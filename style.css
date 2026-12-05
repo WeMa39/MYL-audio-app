@@ -1,3 +1,7 @@
+*{
+  box-sizing: border-box;
+}
+
 :root{
     --achtergrond: #faf8f4;
     --groen: #7d9868;
@@ -10,9 +14,30 @@ body{
   color: var(--tekst);
   font-family: Arial, Helvetica, sans-serif;
   padding: 24px;
+  max-width: 420px;
+  margin: 0 auto;
 }
 
 h1{
   color: var(--groen-donker);
   font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+input{
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border: 1px solid #c9c6bc;
+  border-radius: 10px;
+}
+
+button{
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  color: white;
+  background-color: var(--groen-donker);
 }
