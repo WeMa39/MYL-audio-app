@@ -41,3 +41,16 @@ button{
   color: white;
   background-color: var(--groen-donker);
 }
+
+.bediening{
+  display: flex;
+  gap: 12px;
+}
+
+.bediening button{
+  width: auto;
+}
+
+#lijst li{
+  cursor: pointer;
+}
