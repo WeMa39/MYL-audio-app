@@ -1,0 +1,131 @@
+:root{
+    --achtergrond: #faf8f4;
+    --groen: #7d9868;
+    --groen-donker: #4e6744;
+    --tekst: #2e362c;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+}
+
+.blad {
+  width: 210mm;
+  height: 297mm;
+  display: grid;
+  grid-template-columns: 85mm 85mm;
+  grid-auto-rows: 55mm;
+  justify-content: center;
+  align-content: center;
+  break-after: page;
+  overflow: hidden;
+}
+
+/* Voorkant kaartje*/
+.kaartje {
+  outline: 1px dashed #bbb;
+  padding: 5mm;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--tekst);
+  display: flex;
+  flex-direction: column;
+}
+
+.kaartje p{
+  margin: 0;
+  margin-top: 1mm;
+}
+
+.logo {
+    font-size: 22pt;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.logo span{
+    color: var(--groen);
+}
+
+.kaartje .onder {
+    font-size: 11pt;
+    margin-top: 2mm;
+}
+
+.midden {
+    display: flex;
+    gap: 4mm;
+    margin-top: auto;
+    align-items: center;
+}
+
+.midden p{
+    font-size: 8pt;
+}
+
+.qr {
+    width: 24mm;
+    height: 24mm;
+}
+
+.link {
+    font-weight: bold;
+    color: var(--groen-donker);
+}
+
+.vak {
+    height: 7mm;
+    border: 1px dashed;
+    border-color: var(--groen);
+    border-radius: 2mm;
+    margin-top: 2mm;
+}
+
+.tekst{
+    flex: 1;
+}
+
+/* Achterkant kaartje*/
+.kaartje.achter{
+    justify-content: space-between;
+    outline: none;
+}
+
+.titel-achter{
+    font-weight: bold;
+    font-size: 10pt;
+    color: var(--groen-donker);
+}
+
+.kolommen{
+    gap: 4mm;
+    display: flex;
+}
+
+.kolommen div{
+    flex: 1;
+}
+
+.systeem{
+    font-weight: bold;
+    font-size: 8pt;
+    color: var(--groen);
+}
+
+.kolommen ol{
+    font-size: 8pt;
+    padding-left: 4mm;
+    margin: 0;
+}
+
+.kolommen li{
+    margin-bottom: 2mm;
+}
+
+.kaartje.achter .slot{
+    font-size: 8pt;
+}

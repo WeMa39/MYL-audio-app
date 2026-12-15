@@ -17,6 +17,19 @@ const tijdTekst = document.querySelector("#tijd");
 const terugKnop = document.querySelector("#terug-knop");
 const vooruitKnop = document.querySelector("#vooruit-knop");
 const titel = document.querySelector("#titel");
+const loketAdres = "https://script.google.com/macros/s/AKfycbxWa5u2m1HNakqepDwFnBakZ0u2QewJSUkBFrlmPo-Dq6hilgzhDt27E7kP9zBSS7Ao/exec";
+const adres = loketAdres + "?code=" + "TEST1";
+console.log(adres);
+
+//Naar het 'loket' stappen en de oefeningen vragen
+async function vraagLoket(params) {
+    const antwoord = await fetch(adres);
+    console.log(antwoord);
+    const lijst = await antwoord.json();
+    console.log(lijst);
+}
+
+vraagLoket();
 
 //querySelector geeft één element terug. querySelectorAll geeft er alle, als een soort lijst
 const oefeningen = document.querySelectorAll("#lijst li");
