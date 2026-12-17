@@ -30,6 +30,11 @@ async function vraagLoket(code) { //Een parameter is een variabele die de functi
     console.log(lijst);
     if (lijst.length === 0){
         alert("Deze code kennen we niet. Kijk ze even na.");
+    }else{
+        localStorage.setItem("myl-code", code);
+        schermCode.hidden = true;
+        schermOefeningen.hidden = false;
+        toonCode.textContent = code;
     }
 }
 
@@ -52,10 +57,7 @@ knop.addEventListener("click", function(){
     if (vak.value === ""){
         alert("Vul eerst je code in.");
     }else{
-        localStorage.setItem("myl-code", vak.value);
         vraagLoket(vak.value)
-        schermOefeningen.hidden = false;
-        toonCode.textContent = vak.value;
     }
 });
 
