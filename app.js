@@ -24,9 +24,11 @@ const loketAdres = "https://script.google.com/macros/s/AKfycbxWa5u2m1HNakqepDwFn
 async function vraagLoket(code) { //Een parameter is een variabele die de functie zelf maakt, maar nog leeg is. Hij krijgt pas een waarde op het moment dat je de functie oproept.
     const adres = loketAdres + "?code=" + code;
     console.log(adres);
+    knop.textContent = "Even zoeken...";
     const antwoord = await fetch(adres);
     console.log(antwoord);
     const lijst = await antwoord.json();
+    knop.textContent = "Open mijn oefeningen";
     console.log(lijst);
     if (lijst.length === 0){
         alert("Deze code kennen we niet. Kijk ze even na.");
