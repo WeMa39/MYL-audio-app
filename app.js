@@ -18,18 +18,21 @@ const terugKnop = document.querySelector("#terug-knop");
 const vooruitKnop = document.querySelector("#vooruit-knop");
 const titel = document.querySelector("#titel");
 const loketAdres = "https://script.google.com/macros/s/AKfycbxWa5u2m1HNakqepDwFnBakZ0u2QewJSUkBFrlmPo-Dq6hilgzhDt27E7kP9zBSS7Ao/exec";
-const adres = loketAdres + "?code=" + "TEST1";
-console.log(adres);
+
 
 //Naar het 'loket' stappen en de oefeningen vragen
-async function vraagLoket(params) {
+async function vraagLoket(code) { //Een parameter is een variabele die de functie zelf maakt, maar nog leeg is. Hij krijgt pas een waarde op het moment dat je de functie oproept.
+    const adres = loketAdres + "?code=" + code;
+    console.log(adres);
     const antwoord = await fetch(adres);
     console.log(antwoord);
     const lijst = await antwoord.json();
     console.log(lijst);
+    if (lijst.length === 0){
+        alert("Deze code kennen we niet. Kijk ze even na.");
+    }
 }
 
-vraagLoket();
 
 //querySelector geeft één element terug. querySelectorAll geeft er alle, als een soort lijst
 const oefeningen = document.querySelectorAll("#lijst li");
@@ -50,7 +53,7 @@ knop.addEventListener("click", function(){
         alert("Vul eerst je code in.");
     }else{
         localStorage.setItem("myl-code", vak.value);
-        schermCode.hidden = true;
+        vraagLoket(vak.value)
         schermOefeningen.hidden = false;
         toonCode.textContent = vak.value;
     }
