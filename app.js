@@ -18,6 +18,7 @@ const terugKnop = document.querySelector("#terug-knop");
 const vooruitKnop = document.querySelector("#vooruit-knop");
 const titel = document.querySelector("#titel");
 const loketAdres = "https://script.google.com/macros/s/AKfycbxWa5u2m1HNakqepDwFnBakZ0u2QewJSUkBFrlmPo-Dq6hilgzhDt27E7kP9zBSS7Ao/exec";
+const lijstVak = document.querySelector("#lijst");
 
 
 //Naar het 'loket' stappen en de oefeningen vragen
@@ -37,12 +38,21 @@ async function vraagLoket(code) { //Een parameter is een variabele die de functi
         schermCode.hidden = true;
         schermOefeningen.hidden = false;
         toonCode.textContent = code;
+        for (const oef of lijst){
+            const li = document.createElement("li"); //document.createElement("li") maat een nieuwe, lege li. Hij staat nog niet op het scherm.
+            li.textContent = oef.titel; //voegt de titel van de oefening toe aan de li
+            lijstVak.appendChild(li); //voegt de li toen aan de ul
+            li.addEventListener("click", async function(){ //de linken van de oefeningen koppelen aan de li's
+                const antwoordGeluid = await fetch(loketAdres + "?id=" + oef.driveId); //de app vraagt het geluid aan het loket
+                const geluid = await antwoordGeluid.json();
+                speler.src = "data:" + geluid.type + ";base64," + geluid.data; //het geluid wordt aan de speler gegeven en zegt "dit is geen adres, het geluid zit hier zelf in, als tekst". De speler zet het dan zelf terug om naar geluid.
+                titel.textContent = oef.titel;
+                speler.play();
+                speelKnop.textContent = "Pauze";
+            });
+        }    
     }
 }
-
-
-//querySelector geeft één element terug. querySelectorAll geeft er alle, als een soort lijst
-const oefeningen = document.querySelectorAll("#lijst li");
 
 
 // Code onthouden in browser
@@ -105,12 +115,3 @@ vooruitKnop.addEventListener("click", function(){
     speler.currentTime = speler.currentTime + 15;
 });
 
-// Elke oefening zijn eigen klik-Listener geven, zonder dat je 3 keer hetzelfde moet schrijven
-for (const oefening of oefeningen){
-    oefening.addEventListener("click", function(){
-        speler.src = oefening.dataset.bestand;
-        titel.textContent = oefening.textContent;
-        speler.play();
-        speelKnop.textContent = "Pauze";
-    });
-};
