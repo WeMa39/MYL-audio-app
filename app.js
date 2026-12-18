@@ -73,9 +73,7 @@ async function vraagLoket(code) { //Een parameter is een variabele die de functi
 const bewaard = localStorage.getItem("myl-code");
 if (bewaard){
     vak.value = bewaard;
-    schermCode.hidden = true;
-    schermOefeningen.hidden = false;
-    toonCode.textContent = vak.value;
+    vraagLoket(vak.value);
 }
 
 // Het scherm met de oefeningen zien als de code ingevuld is
@@ -83,7 +81,7 @@ knop.addEventListener("click", function(){
     if (vak.value === ""){
         alert("Vul eerst je code in.");
     }else{
-        vraagLoket(vak.value)
+        vraagLoket(vak.value);
     }
 });
 
