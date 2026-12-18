@@ -26,10 +26,20 @@ const lijstVak = document.querySelector("#lijst");
 async function vraagLoket(code) { //Een parameter is een variabele die de functie zelf maakt, maar nog leeg is. Hij krijgt pas een waarde op het moment dat je de functie oproept.
     const adres = loketAdres + "?code=" + code;
     console.log(adres);
-    knop.textContent = "Even zoeken...";
+    knop.textContent = "Even zoeken";
+    let puntjes = 0;
+    const wekker = setInterval(function(){
+        puntjes = puntjes + 1;
+        if (puntjes > 3){
+            puntjes = 0;
+        }
+        knop.textContent = "Even zoeken" + ".".repeat(puntjes);
+    }, 500);//500 is een halve seconde
+
     const antwoord = await fetch(adres);
     console.log(antwoord);
     const lijst = await antwoord.json();
+    clearInterval(wekker);
     knop.textContent = "Open mijn oefeningen";
     console.log(lijst);
     if (lijst.length === 0){

@@ -58,9 +58,10 @@ button{
 /*De bloem en pluisjes kleiner maken en op hun plaats zetten*/
 #laden{
   position: relative; /*kader bepalen voor de bloem en pluisjes*/
-  width: 200px;
+  width: 220px;
   height: 160px;
   margin: 0 auto;
+  left: -20px
 }
 
 .bloem{
@@ -91,6 +92,16 @@ button{
   left: 175px;
   top: 35px;
   animation-delay: 2s;
+}
+
+.laden-tekst{
+  position: absolute;
+  left: 75px;
+  top: 70px;
+  width: 110px;
+  text-align: center;
+  font-size: 14px;
+  margin: 0;
 }
 
 /*De pluisjes laten bewegen*/
