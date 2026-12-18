@@ -38,6 +38,7 @@ async function vraagLoket(code) { //Een parameter is een variabele die de functi
         schermCode.hidden = true;
         schermOefeningen.hidden = false;
         toonCode.textContent = code;
+        lijstVak.textContent = "";
         for (const oef of lijst){
             const li = document.createElement("li"); //document.createElement("li") maat een nieuwe, lege li. Hij staat nog niet op het scherm.
             li.textContent = oef.titel; //voegt de titel van de oefening toe aan de li
