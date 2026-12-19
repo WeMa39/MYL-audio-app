@@ -40,3 +40,13 @@ async function controleer(ww) {
 inlogknop.addEventListener("click", function(){
     controleer(wachtwoordVak.value);
 });
+
+opslaanKnop.addEventListener("click", function(){
+    console.log(codeVak.value);
+    const aangevinkt = document.querySelectorAll("#vinklijst input:checked");
+    const ids = [];
+    for (const vakje of aangevinkt){
+        ids.push(vakje.value);
+    };
+    console.log(ids.join(","))
+});
