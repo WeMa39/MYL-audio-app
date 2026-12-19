@@ -4,7 +4,13 @@ const wachtwoordVak = document.querySelector("#wachtwoord");
 const inlogknop = document.querySelector("#login-knop");
 const schermLogin = document.querySelector("#scherm-login");
 const schermBeheer = document.querySelector("#scherm-beheer");
-let onthouden = ""
+const codeVak = document.querySelector("#nieuwe-code");
+const vinklijst = document.querySelector("#vinklijst");
+const opslaanKnop = document.querySelector("#opslaan-knop");
+
+//Variabelen
+let onthouden = "";
+
 
 //Het loket vragen of het wachtwoord klopt
 async function controleer(ww) {
@@ -19,7 +25,16 @@ async function controleer(ww) {
         schermLogin.hidden = true;
         schermBeheer.hidden = false;
         onthouden = ww;
-    };
+        for (const oef of briefje.oefeningen){
+            const label = document.createElement("label");
+            label.textContent = oef.titel;
+            vinklijst.appendChild(label);
+            const vakje = document.createElement("input");
+            vakje.type = "checkbox";
+            vakje.value = oef.id;
+            label.prepend(vakje); //zet het vakje vooraan in het label
+        }
+    }
 }
 
 inlogknop.addEventListener("click", function(){

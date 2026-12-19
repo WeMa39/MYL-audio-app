@@ -201,3 +201,12 @@ button{
   color: var(--groen);
   font-size: 0.85em; /*1em is "even groot als de tekst rond mij". 0.8em is dus 80% daarvan.*/
 }
+
+/*De oefeningen van de lijst onder elkaar zetten*/
+#vinklijst label{
+  display: block; /*Elk label krijgt een eigen regel*/
+}
+
+#vinklijst input{
+  width: auto;
+}
