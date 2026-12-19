@@ -45,6 +45,9 @@ button{
 .bediening{
   display: flex;
   gap: 12px;
+  justify-content: center; /*plaats de knoppen van de speler horizontaal in het midden*/
+  align-items: center; /*plaats de knoppen van de speler verticaal in het midden*/
+
 }
 
 .bediening button{
@@ -60,7 +63,7 @@ button{
   position: relative; /*kader bepalen voor de bloem en pluisjes*/
   width: 220px;
   height: 160px;
-  margin: 0 auto;
+  margin: 0 auto; /*bepaalt de ruimte buiten de doos en het volgende element*/
   left: -20px
 }
 
@@ -118,4 +121,27 @@ button{
     transform: translate(45px, 20px) rotate(35deg);/*eindpositie*/
     opacity: 0;/*onzichtbaar (waarde 0)*/
   }
+}
+
+/*De doos van de speler een groen kleur geven*/
+#speler-blok{
+  background: var(--groen-donker);
+  color: var(--achtergrond);
+  border-radius: 20px; /*bepaalt hoe rond de hoeken zijn*/
+  padding: 22px; /*bepaalt de ruimte binnen de doos, tussen de rand en wat erin zit*/
+}
+
+/*De speelknop opmaken als een cirkel*/
+#speel-knop{
+  width: 62px;
+  height: 62px;
+  border-radius: 50%; /*Met 50% worden de hoeken zo rond dat ze elkaar raken*/
+  background-color: var(--achtergrond);
+  color: var(--groen-donker);
+}
+
+/*De knop vooruit en terug opmaken*/
+.spring{
+  background: transparent;
+  color: var(--achtergrond);
 }

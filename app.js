@@ -17,7 +17,8 @@ const tijdTekst = document.querySelector("#tijd");
 const terugKnop = document.querySelector("#terug-knop");
 const vooruitKnop = document.querySelector("#vooruit-knop");
 const titel = document.querySelector("#titel");
-const laden = document.querySelector("#laden")
+const laden = document.querySelector("#laden");
+const spelerBlok = document.querySelector("#speler-blok");
 const loketAdres = "https://script.google.com/macros/s/AKfycbxWa5u2m1HNakqepDwFnBakZ0u2QewJSUkBFrlmPo-Dq6hilgzhDt27E7kP9zBSS7Ao/exec";
 const lijstVak = document.querySelector("#lijst");
 
@@ -53,13 +54,15 @@ async function vraagLoket(code) { //Een parameter is een variabele die de functi
             lijstVak.appendChild(li); //voegt de li toen aan de ul
             li.addEventListener("click", async function(){ //de linken van de oefeningen koppelen aan de li's
                 laden.hidden = false; //maak de bloem en pluisjes zichtbaar
+                spelerBlok.hidden = true; //laat het spelersblok verdwijnen
                 const antwoordGeluid = await fetch(loketAdres + "?id=" + oef.driveId); //de app vraagt het geluid aan het loket
                 const geluid = await antwoordGeluid.json();
                 speler.src = "data:" + geluid.type + ";base64," + geluid.data; //het geluid wordt aan de speler gegeven en zegt "dit is geen adres, het geluid zit hier zelf in, als tekst". De speler zet het dan zelf terug om naar geluid.
-                laden.hidden = true; //maa de bloem en pluisjes onzichtbaar
+                laden.hidden = true; //maakt de bloem en pluisjes onzichtbaar
+                spelerBlok.hidden = false; //laat het spelersblok verschijnen
                 titel.textContent = oef.titel;
                 speler.play();
-                speelKnop.textContent = "Pauze";
+                speelKnop.textContent = "❚❚";
             });
         }    
     }
@@ -92,10 +95,10 @@ wijzigKnop.addEventListener("click", function(){
 speelKnop.addEventListener("click", function(){
     if (speler.paused === true){
         speler.play();
-        speelKnop.textContent = "Pauze";
+        speelKnop.textContent = "❚❚";
     }else{
         speler.pause();
-        speelKnop.textContent = "Afspelen";
+        speelKnop.textContent = "▶";
     }
 });
 
