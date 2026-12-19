@@ -54,8 +54,20 @@ button{
   width: auto;
 }
 
+/*De opsomming van de lijst instellen zonder opsommingsteken*/
+#lijst{
+  list-style: none; /*Geen opsommingsteken gebruiken*/
+  padding: 0pt;
+}
+
+/*Opmaak van de kaartjes met de oefeningen*/
 #lijst li{
   cursor: pointer;
+  background: white;
+  border: 1px solid #e4e1d8;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
 }
 
 /*De bloem en pluisjes kleiner maken en op hun plaats zetten*/
@@ -144,4 +156,16 @@ button{
 .spring{
   background: transparent;
   color: var(--achtergrond);
+}
+
+/*De tijdsbalk over de hele breedte van de app laten lopen*/
+#balk{
+  width: 100%;
+  accent-color: var(--achtergrond);
+}
+
+/*De tijd onder de balk zetten*/
+#tijd{
+  display: block; /*De tijd is een span en krijgt een eigen regel*/
+  font-size: 13px;
 }
