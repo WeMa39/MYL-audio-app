@@ -12,7 +12,7 @@
 body{
   background-color: var(--achtergrond);
   color: var(--tekst);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Jost", Arial, Helvetica, sans-serif;
   padding: 24px;
   max-width: 420px;
   margin: 0 auto;
@@ -68,6 +68,8 @@ button{
   border-radius: 14px;
   padding: 12px;
   margin-bottom: 10px;
+  color: var(--groen-donker);
+  font-weight: 600;
 }
 
 /*De bloem en pluisjes kleiner maken en op hun plaats zetten*/
@@ -75,7 +77,7 @@ button{
   position: relative; /*kader bepalen voor de bloem en pluisjes*/
   width: 220px;
   height: 160px;
-  margin: 0 auto; /*bepaalt de ruimte buiten de doos en het volgende element*/
+  margin: 56px auto; /*bepaalt de ruimte buiten de doos en het volgende element*/
   left: -20px
 }
 
@@ -83,7 +85,7 @@ button{
   position: absolute; /*plaats de bloem op een zelf gekozen plaats in het kader*/
   height: 150px;
   left: 0;
-  bottom: 0;
+  bottom: 10;
 }
 
 .pluisje{
@@ -168,4 +170,34 @@ button{
 #tijd{
   display: block; /*De tijd is een span en krijgt een eigen regel*/
   font-size: 13px;
+}
+
+/*Opmaak vak mijn code*/
+#mijn-code{
+  text-align: center;
+  border: 1px dashed var(--groen-donker);
+  border-radius: 12px;
+  padding: 12px;
+  background: white;
+}
+
+#toon-code{
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--groen-donker);
+}
+
+/*Opmaak tekst Mind your Life*/
+.logo{
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--tekst);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.your{
+  font-style: italic;
+  color: var(--groen);
+  font-size: 0.85em; /*1em is "even groot als de tekst rond mij". 0.8em is dus 80% daarvan.*/
 }

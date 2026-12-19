@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mind your Life – oefeningen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <section id="scherm-code">
-    <h1>Mind your Life</h1>
+    <h1 class="logo">Mind <span class="your">your</span> Life</h1>
     <p>Welkom. Geef de code in die je van Katleen kreeg.</p>
     <label for="code">Jouw code:</label>
     <input id="code" type="text" placeholder="bv. ADEM-7KQ2">
@@ -18,7 +21,7 @@
   </section>
 
   <section id="scherm-oefeningen" hidden>
-    <p>Mind your Life</p>
+    <p class="logo">Mind <span class="your">your</span> Life</p>
     <h1>Jouw oefeningen</h1>
 
     <div id="laden" hidden>
@@ -42,8 +45,10 @@
     </div>
 
     <ul id="lijst"></ul>
-    <p>Jouw code: <span id="toon-code"></span></p>
-    <button id="wijzig-knop">Code wijzigen</button>
+    <div id="mijn-code">
+      <p>Jouw code: <span id="toon-code"></span></p>
+    </div>
+      <button id="wijzig-knop">Code wijzigen</button>
   </section>
 
   <script src="app.js"></script>
