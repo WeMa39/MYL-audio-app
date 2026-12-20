@@ -54,8 +54,10 @@ opslaanKnop.addEventListener("click", async function(){
         ids.push(vakje.value);
     };
     const adres = loketAdres + "?nieuweCode=" + codeVak.value + "&oefeningen=" + ids.join(",") + "&wachtwoord=" + onthouden;
+    opslaanKnop.textContent = "Even opslaan...";
     const uitslag = await fetch(adres);
     const briefje = await uitslag.json();
+    opslaanKnop.textContent = "Opslaan";
     if (briefje.ok === false){
         alert(briefje.melding);
     }else{

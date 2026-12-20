@@ -50,7 +50,18 @@ async function vraagLoket(code) { //Een parameter is een variabele die de functi
         lijstVak.textContent = "";
         for (const oef of lijst){
             const li = document.createElement("li"); //document.createElement("li") maat een nieuwe, lege li. Hij staat nog niet op het scherm.
-            li.textContent = oef.titel; //voegt de titel van de oefening toe aan de li
+           
+            const naam = document.createElement("b"); //voegt de titel van de oefening toe aan de li
+            naam.textContent = oef.titel;
+            li.appendChild(naam);
+            const duur = document.createElement("span"); //voegt de duur van de oefening toe aan de li
+            duur.textContent = oef.duur;
+            li.appendChild(duur);
+            const knopje = document.createElement("div");
+            knopje.textContent = "▶";
+            knopje.className = "rondje";
+            li.appendChild(knopje);
+
             lijstVak.appendChild(li); //voegt de li toen aan de ul
             li.addEventListener("click", async function(){ //de linken van de oefeningen koppelen aan de li's
                 laden.hidden = false; //maak de bloem en pluisjes zichtbaar

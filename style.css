@@ -70,6 +70,31 @@ button{
   margin-bottom: 10px;
   color: var(--groen-donker);
   font-weight: 600;
+  position: relative;
+  padding-right: 60px;
+}
+
+#lijst li b{
+  display: block; /*Zet de titel van de oefening op zijn eigen regel en de tijd eronder*/
+}
+
+#lijst li span{ /*Opmaak van de tijd = kleine en niet vet*/
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.rondje{ /*Opmaak van het play-knopje bij elke oefening*/
+  width: 36px;
+  height: 36px;
+  border-radius: 50%; /*Met 50% worden de hoeken zo rond dat ze elkaar raken*/
+  background-color: var(--groen);
+  color: white;
+  text-align: center;
+  line-height: 36px;
+  position: absolute;
+  right: 12px;
+  top: 50%; /*Zet de bovenkant van het rondje op de helft van het kaartje*/
+  margin-top: -18px; /*Plaatst het rondje een half rondje omhoog*/
 }
 
 /*De bloem en pluisjes kleiner maken en op hun plaats zetten*/
