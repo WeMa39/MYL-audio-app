@@ -41,6 +41,12 @@ inlogknop.addEventListener("click", function(){
     controleer(wachtwoordVak.value);
 });
 
+wachtwoordVak.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+        controleer(wachtwoordVak.value);
+    }
+});
+
 opslaanKnop.addEventListener("click", async function(){
     const aangevinkt = document.querySelectorAll("#vinklijst input:checked");
     const ids = [];
@@ -55,4 +61,8 @@ opslaanKnop.addEventListener("click", async function(){
     }else{
         alert("Opgeslagen! De cliënt kan nu inloggen met deze code.");
     };
+    codeVak.value = "";
+    for (const vakje of aangevinkt){
+        vakje.checked = false;
+        }
 });

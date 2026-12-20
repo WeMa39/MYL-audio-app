@@ -85,6 +85,12 @@ knop.addEventListener("click", function(){
     }
 });
 
+vak.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+        vraagLoket(vak.value);
+    }
+});
+
 // Het scherm om de code in te geven terug laten zien
 wijzigKnop.addEventListener("click", function(){
     schermCode.hidden = false;
