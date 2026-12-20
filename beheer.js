@@ -41,12 +41,18 @@ inlogknop.addEventListener("click", function(){
     controleer(wachtwoordVak.value);
 });
 
-opslaanKnop.addEventListener("click", function(){
-    console.log(codeVak.value);
+opslaanKnop.addEventListener("click", async function(){
     const aangevinkt = document.querySelectorAll("#vinklijst input:checked");
     const ids = [];
     for (const vakje of aangevinkt){
         ids.push(vakje.value);
     };
-    console.log(ids.join(","))
+    const adres = loketAdres + "?nieuweCode=" + codeVak.value + "&oefeningen=" + ids.join(",") + "&wachtwoord=" + onthouden;
+    const uitslag = await fetch(adres);
+    const briefje = await uitslag.json();
+    if (briefje.ok === false){
+        alert(briefje.melding);
+    }else{
+        alert("Opgeslagen! De cliënt kan nu inloggen met deze code.");
+    };
 });
