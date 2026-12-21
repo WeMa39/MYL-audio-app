@@ -22,6 +22,7 @@
     </section>
 
     <section id="scherm-beheer" hidden>
+        <button id="naar-oefeningen">Oefeningen</button>
         <h2>Nieuwe code</h2>
         <label for="nieuwe-code">Nieuwe code voor de cliënt</label>
         <input id="nieuwe-code" type="text">
@@ -30,6 +31,16 @@
         <div id="vinklijst"></div>
         <button id="opslaan-knop">Opslaan</button>
         <button id="bewaar-knop" hidden>Wijzigingen bewaren</button>
+    </section>
+
+    <section id="scherm-oefeningen" hidden>
+        <button id="naar-codes">Codes</button>
+        <h2>Nieuwe oefening toevoegen</h2>
+        <label for="oef-titel">Titel van de oefening</label>
+        <input id="oef-titel" type="text">
+        <label for="oef-bestand">Bestand zoeken</label>
+        <input id="oef-bestand" type="file" accept="audio/*">
+        <button id="toevoeg-knop">Toevoegen</button>
     </section>
     
     <script src="beheer.js"></script>    

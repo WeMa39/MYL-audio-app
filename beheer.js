@@ -9,6 +9,12 @@ const vinklijst = document.querySelector("#vinklijst");
 const opslaanKnop = document.querySelector("#opslaan-knop");
 const zoekKnop = document.querySelector("#zoek-knop");
 const bewaarKnop = document.querySelector("#bewaar-knop");
+const schermOefeningen = document.querySelector("#scherm-oefeningen");
+const naarOefeningen = document.querySelector("#naar-oefeningen");
+const naarCodes = document.querySelector("#naar-codes");
+const titelVak = document.querySelector("#oef-titel");
+const bestandVak = document.querySelector("#oef-bestand");
+const toevoegKnop = document.querySelector("#toevoeg-knop");
 
 //Variabelen
 let onthouden = "";
@@ -43,6 +49,7 @@ inlogknop.addEventListener("click", function(){
     controleer(wachtwoordVak.value);
 });
 
+//De entertoets gebruiken voor de wachtwoordknop
 wachtwoordVak.addEventListener("keydown", function(e){
     if (e.key === "Enter"){
         controleer(wachtwoordVak.value);
@@ -123,5 +130,75 @@ bewaarKnop.addEventListener("click", async function(){
 codeVak.addEventListener("keydown", function(e){
     if (e.key === "Enter"){
         zoekKnop.click();
+    }
+});
+
+naarOefeningen.addEventListener("click", function(){
+    schermBeheer.hidden = true;
+    schermOefeningen.hidden = false;
+});
+
+naarCodes.addEventListener("click", function(){
+    schermBeheer.hidden = false;
+    schermOefeningen.hidden = true;
+});
+
+// Machientje: zet een bestand om naar base64-tekst
+function leesAlsBase64(bestand){
+    return new Promise(function(klaar){
+        const lezer = new FileReader();
+        lezer.onload = function(){
+            klaar(lezer.result.split(",")[1]);
+        };
+        lezer.readAsDataURL(bestand);
+    });
+}
+
+// Machientje: bepaalt hoe lang een audiobestand duurt, bv. "2:47 min"
+function bepaalDuur(bestand){
+    return new Promise(function(klaar){
+        const geluid = new Audio();
+        geluid.onloadedmetadata = function(){
+            const seconden = Math.round(geluid.duration);
+            const min = Math.floor(seconden / 60);
+            const sec = seconden % 60;
+            klaar(min + ":" + String(sec).padStart(2, "0"));
+        };
+        geluid.src = URL.createObjectURL(bestand);
+    });
+}
+
+toevoegKnop.addEventListener("click", async function(){
+    const bestand = bestandVak.files[0];
+    const data = await leesAlsBase64(bestand);
+    const duur = await bepaalDuur(bestand);
+    const pakje = {
+        wachtwoord: onthouden,
+        titel: titelVak.value,
+        naam: bestand.name,
+        type: bestand.type,
+        data: data,
+        duur: duur
+    };
+    toevoegKnop.textContent = "Bezig met toevoegen...";
+    const uitslag = await fetch(loketAdres, {
+        method: "POST", //Toont aan dat het om een doos en geen brief gaat
+        body: JSON.stringify(pakje) //Maakt tekst van de audio, titel, duur, ... om het te versturen
+    });
+    const briefje = await uitslag.json();
+    toevoegKnop.textContent = "Toevoegen";
+    if (briefje.ok === false){
+        alert(briefje.melding);
+    }else{
+        alert("De oefening is toegevoegd.");
+        titelVak.value = "";
+        bestandVak.value = "";
+        const label = document.createElement("label");
+            label.textContent = briefje.titel;
+            vinklijst.appendChild(label);
+            const vakje = document.createElement("input");
+            vakje.type = "checkbox";
+            vakje.value = briefje.id;
+            label.prepend(vakje); //zet het vakje vooraan in het label
     }
 });
