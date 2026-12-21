@@ -8,6 +8,7 @@ const codeVak = document.querySelector("#nieuwe-code");
 const vinklijst = document.querySelector("#vinklijst");
 const opslaanKnop = document.querySelector("#opslaan-knop");
 const zoekKnop = document.querySelector("#zoek-knop");
+const bewaarKnop = document.querySelector("#bewaar-knop");
 
 //Variabelen
 let onthouden = "";
@@ -91,4 +92,26 @@ zoekKnop.addEventListener("click", async function(){
             };
         }
     }
+});
+
+bewaarKnop.addEventListener("click", async function(){
+    const aangevinkt = document.querySelectorAll("#vinklijst input:checked");
+    const ids = [];
+    for (const vakje of aangevinkt){
+        ids.push(vakje.value);
+    };
+    const adres = loketAdres + "?wijzigCode=" + codeVak.value + "&oefeningen=" + ids.join(",") + "&wachtwoord=" + onthouden;
+    bewaarKnop.textContent = "Bezig met bewaren...";
+    const uitslag = await fetch(adres);
+    const briefje = await uitslag.json();
+    bewaarKnop.textContent = "Wijzigingen bewaren";
+    if (briefje.ok === false){
+        alert(briefje.melding);
+    }else{
+        alert("De oefeningen van deze code zijn aangepast.");
+    };
+    codeVak.value = "";
+    for (const vakje of aangevinkt){
+        vakje.checked = false;
+        }
 });
