@@ -7,6 +7,7 @@ const schermBeheer = document.querySelector("#scherm-beheer");
 const codeVak = document.querySelector("#nieuwe-code");
 const vinklijst = document.querySelector("#vinklijst");
 const opslaanKnop = document.querySelector("#opslaan-knop");
+const zoekKnop = document.querySelector("#zoek-knop");
 
 //Variabelen
 let onthouden = "";
@@ -67,4 +68,27 @@ opslaanKnop.addEventListener("click", async function(){
     for (const vakje of aangevinkt){
         vakje.checked = false;
         }
+});
+
+zoekKnop.addEventListener("click", async function(){
+    const adres = loketAdres + "?zoekCode=" + codeVak.value + "&wachtwoord=" + onthouden;
+    zoekKnop.textContent = "Even zoeken...";
+    const uitslag = await fetch(adres);
+    const briefje = await uitslag.json();
+    zoekKnop.textContent = "Bestaande code zoeken";
+    //foute code melden
+    if (briefje.ok === false){
+        alert(briefje.melding);
+    }else{
+        //de lijst van alle oefeningen opvragen
+        const alleVakjes = document.querySelectorAll("#vinklijst input");
+        for (const vakje of alleVakjes){
+            //weergeven welke vakjes aangevinkt zijn en welk niet
+            if (briefje.oefeningen.includes(vakje.value)){
+                vakje.checked = true; 
+            }else{
+                vakje.checked = false;
+            };
+        }
+    }
 });
