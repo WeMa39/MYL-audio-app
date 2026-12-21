@@ -91,6 +91,8 @@ zoekKnop.addEventListener("click", async function(){
                 vakje.checked = false;
             };
         }
+        bewaarKnop.hidden = false;
+        opslaanKnop.hidden = true;
     }
 });
 
@@ -109,9 +111,17 @@ bewaarKnop.addEventListener("click", async function(){
         alert(briefje.melding);
     }else{
         alert("De oefeningen van deze code zijn aangepast.");
+        bewaarKnop.hidden = true;
+        opslaanKnop.hidden = false;
     };
     codeVak.value = "";
     for (const vakje of aangevinkt){
         vakje.checked = false;
         }
+});
+
+codeVak.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+        zoekKnop.click();
+    }
 });
