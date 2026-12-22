@@ -35,7 +35,14 @@ async function controleer(ww) {
         onthouden = ww;
         for (const oef of briefje.oefeningen){
             const label = document.createElement("label");
-            label.textContent = oef.titel;
+            const tekst = document.createElement("div");
+            label.appendChild(tekst);
+            const naam = document.createElement("b");
+            naam.textContent = oef.titel;
+            tekst.appendChild(naam);
+            const duur = document.createElement("span");
+            duur.textContent = oef.duur;
+            tekst.appendChild(duur);
             vinklijst.appendChild(label);
             const vakje = document.createElement("input");
             vakje.type = "checkbox";
@@ -205,7 +212,14 @@ toevoegKnop.addEventListener("click", async function(){
         titelVak.value = "";
         bestandVak.value = "";
         const label = document.createElement("label");
-            label.textContent = briefje.titel;
+            const tekst = document.createElement("div");
+            label.appendChild(tekst);
+            const naam = document.createElement("b");
+            naam.textContent = briefje.titel;
+            tekst.appendChild(naam);
+            const duurTekst = document.createElement("span");
+            duurTekst.textContent = duur;
+            tekst.appendChild(duurTekst);
             vinklijst.appendChild(label);
             const vakje = document.createElement("input");
             vakje.type = "checkbox";

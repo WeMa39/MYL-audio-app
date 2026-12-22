@@ -245,9 +245,18 @@ button{
   align-items: center;
 }
 
-#vinklijst label:had(input:checked){ /*Een label dat een aangevinkt vakje heeft*/
+#vinklijst label:has(input:checked){ /*Een label dat een aangevinkt vakje heeft*/
   background-color: #e8efe2;
   border-color: var(--groen);
+}
+
+#vinklijst b{
+  display: block; /*Zet de titel van de oefening op zijn eigen regel en de tijd eronder*/
+}
+
+#vinklijst span{
+  font-size: 13px;
+  font-weight: normal;
 }
 
 #vinklijst input{
