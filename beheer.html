@@ -17,7 +17,7 @@
     <section id="scherm-login">
         <p>Log in om codes te maken voor je cliënten.</p>
         <label for="wachtwoord">Wachtwoord:</label> <!--for="wachtwoord" koppelt het label aan het invoervak-->
-        <input id="wachtwoord" type="password">
+        <input id="wachtwoord" type="password" autofocus>
         <button id="login-knop">Inloggen</button>
     </section>
 
@@ -47,6 +47,11 @@
         <label for="oef-bestand">Bestand zoeken</label>
         <input id="oef-bestand" type="file" accept="audio/*">
         <button id="toevoeg-knop">Toevoegen</button>
+
+        <h2>Oefening verwijderen</h2>
+        <label for="oef-keuze">Kies een oefening</label>
+        <select id="oef-keuze"></select>
+        <button id="verwijder-knop">Verwijderen</button>
     </section>
     
     <script src="beheer.js"></script>    

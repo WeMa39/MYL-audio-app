@@ -15,6 +15,8 @@ const naarCodes = document.querySelector("#naar-codes");
 const titelVak = document.querySelector("#oef-titel");
 const bestandVak = document.querySelector("#oef-bestand");
 const toevoegKnop = document.querySelector("#toevoeg-knop");
+const oefKeuze = document.querySelector("#oef-keuze");
+const verwijderKnop = document.querySelector("#verwijder-knop");
 
 //Variabelen
 let onthouden = "";
@@ -48,6 +50,11 @@ async function controleer(ww) {
             vakje.type = "checkbox";
             vakje.value = oef.id;
             label.prepend(vakje); //zet het vakje vooraan in het label
+
+            const keuze = document.createElement("option");
+            keuze.textContent = oef.titel;
+            keuze.value = oef.id;
+            oefKeuze.appendChild(keuze);
         }
     }
 }
@@ -226,4 +233,31 @@ toevoegKnop.addEventListener("click", async function(){
             vakje.value = briefje.id;
             label.prepend(vakje); //zet het vakje vooraan in het label
     }
+});
+
+//De knop verwijderen laten werken
+verwijderKnop.addEventListener("click", async function(){
+    const zeker = confirm("Ben je zeker dat je deze oefening wilt verwijderen?");
+    if (zeker === false){
+        return;
+    }
+    const adres = loketAdres + "?verwijder=" + oefKeuze.value + "&wachtwoord=" + onthouden;
+    verwijderKnop.textContent = "Bezig met verwijderen...";
+    const uitslag = await fetch(adres);
+    const briefje = await uitslag.json();
+    verwijderKnop.textContent = "Verwijderen";
+    //Fout melden
+    if (briefje.ok === false){
+        alert(briefje.melding);
+    }else{
+        alert("De oefening is verwijderd.");
+        const alleVakjes = document.querySelectorAll("#vinklijst input");
+        for (const vakje of alleVakjes){
+            //Het kaartje van de verwijderd oefening weghalen
+            if (oefKeuze.value === vakje.value){
+                vakje.parentElement.remove();
+            }
+        }
+        oefKeuze.selectedOptions[0].remove();   
+    };     
 });
