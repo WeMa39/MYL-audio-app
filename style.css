@@ -227,9 +227,27 @@ button{
   font-size: 0.85em; /*1em is "even groot als de tekst rond mij". 0.8em is dus 80% daarvan.*/
 }
 
+#vinklijst{
+  display: grid; /*De kaartjes van de oefeningen in kolommen plaatsen*/
+  grid-template-columns: 1fr 1fr; /*Aantal kolommen ingeven*/
+  grid-auto-rows: 1fr; /*Zorgt ervoor dat elke rij even hoog is*/
+  gap: 10px;
+}
+
 /*De oefeningen van de lijst onder elkaar zetten*/
 #vinklijst label{
-  display: block; /*Elk label krijgt een eigen regel*/
+  display: flex; 
+  gap: 5px;
+  background: white;
+  border: 1px solid #e4e1d8;
+  border-radius: 14px;
+  padding: 12px;
+  align-items: center;
+}
+
+#vinklijst label:had(input:checked){ /*Een label dat een aangevinkt vakje heeft*/
+  background-color: #e8efe2;
+  border-color: var(--groen);
 }
 
 #vinklijst input{
