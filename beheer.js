@@ -180,12 +180,23 @@ toevoegKnop.addEventListener("click", async function(){
         data: data,
         duur: duur
     };
-    toevoegKnop.textContent = "Bezig met toevoegen...";
+    //De 3 puntjes een voor een laten verschijnen en verdwijnen
+    toevoegKnop.textContent = "Bezig met toevoegen";
+    let puntjes = 0;
+    const wekker = setInterval(function(){
+        puntjes = puntjes + 1;
+        if (puntjes > 3){
+            puntjes = 0;
+        }
+        toevoegKnop.textContent = "Bezig met toevoegen" + ".".repeat(puntjes);
+    }, 500);
+
     const uitslag = await fetch(loketAdres, {
         method: "POST", //Toont aan dat het om een doos en geen brief gaat
         body: JSON.stringify(pakje) //Maakt tekst van de audio, titel, duur, ... om het te versturen
     });
     const briefje = await uitslag.json();
+    clearInterval(wekker);
     toevoegKnop.textContent = "Toevoegen";
     if (briefje.ok === false){
         alert(briefje.melding);
