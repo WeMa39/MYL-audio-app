@@ -236,6 +236,23 @@ button{
   width: auto;
 }
 
+.tabs{
+  display: flex; /*Zet de inhoud van de class tabs op 1 rij*/
+  gap: 2px;
+  border-bottom: 3px solid var(--groen-donker);
+}
+
+.tab{
+  background-color:#c9c6bc;
+  color: #2e362c;
+  border-radius: 10px 10px 0 0;
+}
+
+.tab.actief{
+  color: white;
+  background-color: var(--groen-donker);
+}
+
 /*TIJDELIJK: verjaardag Katleen, na 23/12 verwijderen
 .feest{
   background-image: url("img/verjaardag.PNG");

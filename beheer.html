@@ -22,7 +22,10 @@
     </section>
 
     <section id="scherm-beheer" hidden>
-        <button id="naar-oefeningen">Oefeningen</button>
+        <div class="tabs">
+            <button class="tab actief">Codes</button>
+            <button id="naar-oefeningen" class="tab">Oefeningen</button>
+        </div>
         <h2>Nieuwe code</h2>
         <label for="nieuwe-code">Nieuwe code voor de cliënt</label>
         <input id="nieuwe-code" type="text">
@@ -34,7 +37,10 @@
     </section>
 
     <section id="scherm-oefeningen" hidden>
-        <button id="naar-codes">Codes</button>
+        <div class="tabs">
+            <button id="naar-codes" class="tab">Codes</button>
+            <button class="tab actief">Oefeningen</button>
+        </div>
         <h2>Nieuwe oefening toevoegen</h2>
         <label for="oef-titel">Titel van de oefening</label>
         <input id="oef-titel" type="text">
