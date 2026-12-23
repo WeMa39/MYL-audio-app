@@ -279,15 +279,3 @@ button{
   color: white;
   background-color: var(--groen-donker);
 }
-
-/*TIJDELIJK: verjaardag Katleen, na 23/12 verwijderen*/
-.feest{
-  background-image: url("img/verjaardag.PNG");
-  background-size: contain;
-  background-position: bottom;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  position: relative;
-  top: 8vh;
-  left: -25vh;
-}
