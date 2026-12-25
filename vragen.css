@@ -1,0 +1,77 @@
+/*Opmaak voor de hele pagina*/
+body{
+    max-width: 700px;
+}
+
+/*Elke vraag wordt opgemaakt als een kaartje*/
+.vraag{
+    background-color: aliceblue;
+    border: px solid #e4e1d8;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+/*Elk label op een eigen regel*/
+.vraag label{
+    display: block; /*Elk label krijgt een eigen regel*/
+}
+
+/*De aanvinkrondjes klein maken*/
+.vraag input[type="radio"], .vraag input[type="checkbox"]{ /*Lees: elke input in een vraag, maar enkel die met type="radio"*/
+    width: auto;
+    margin-right: 8pt;
+}
+
+.vraag p{
+    margin-top: 0; /*Geen witruimte boven een vraag*/
+    font-weight: bold;
+}
+
+/*De textarea's in dezelfde stijl opmaken*/
+.vraag textarea{
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    font-family: inherit;
+    border: 1px solid #c9c6bc;
+    border-radius: 10px;
+}
+
+.uitleg{
+    margin-top: 12px;
+}
+
+/*Afbeeldingen opmaken*/
+.vraag-foto{
+    max-width: 300px;
+}
+
+.foto-keuze{
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+#foto-icoon{
+    max-width:80px;
+}
+
+.stapnummer{
+    font-size: small;
+    color: gray;
+    margin-bottom: 0;
+}
+
+.knoppen{
+    display: flex;
+    justify-content: space-between;
+}
+
+.knoppen button{
+    width: auto;
+}
+
+#naar-stap-2{
+    margin-left: auto;
+}

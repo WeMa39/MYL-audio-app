@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vragen over je app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vragen.css">
+</head>
+
+<body>
+    <p class="logo">Mind <span class="your">your</span> Life</p>
+    <div id="inleiding">
+        <h1>Vragen over je app</h1>
+        <p>Vink aan wat je wil. Onderaan verstuur je alles in één keer.</p>
+    </div>
+
+    <section id="stap-1">
+        <p class="stapnummer">Stap 1 van 4</p>
+        <h2>De app voor cliënten</h2>
+        <div class="vraag">
+            <p>Welke naam wil je onder het icoontje? (nu: MyL oefenen)</p>
+            <div class="foto-keuze">
+                <div>
+                    <label><input type="radio" name="korte-naam" value="behouden"> behoud MyL oefenen</label>
+                    <label><input type="radio" name="korte-naam" value="aanpassen"> pas de naam aan</label>
+                </div>
+                <img id="foto-icoon" src="img/vraag-icoon.PNG" class="vraag-foto" alt="Het app-icoontje op je gsm">
+            </div>
+            <div id="korte-naam-extra" hidden>
+                <label for="korte-naam-uitleg" class="uitleg">Welke naam wil je? (max. 12 tekens)</label>
+                <input id="korte-naam-uitleg" type="text">
+            </div> 
+        </div>
+
+        <div class="vraag">
+            <p>Vind je het icoontje en de kleuren van de app goed?</p>
+            <label><input type="radio" name="kleuren" value="ja"> Ja, ik vind ze goed</label>
+            <label><input type="radio" name="kleuren" value="nee"> Nee, pas het aan</label>
+            <div id="kleuren-extra" hidden>
+                <label for="kleuren-uitleg" class="uitleg">Wat wil je anders?</label>
+                <input id="kleuren-uitleg" type="text">
+            </div>
+        </div>
+
+        <div class="vraag">
+            <p>Werkt de app goed op je iPhone?</p>
+            <label><input type="radio" name="iphone" value="ja"> Ja, alles werkt prima</label>
+            <label><input type="radio" name="iphone" value="nee"> Nee, niet helemaal</label>
+            <div id="iphone-extra" hidden>
+                <label for="iphone-uitleg" class="uitleg">Wat werkt niet?</label>
+                <input id="iphone-uitleg" type="text">
+            </div>
+        </div>
+
+        <div class="knoppen">
+            <button id="naar-stap-2">Volgende</button>
+        </div>
+    </section>
+
+    <section id="stap-2" hidden>
+        <p class="stapnummer">Stap 2 van 4</p>
+        <h2>Je beheerpagina</h2>
+        <div class="vraag">
+            <p>Welke namen wil je voor de 2 tabbladen? (nu: Codes en Oefeningen)</p>
+            <div class="foto-keuze">
+                <div>
+                    <label><input type="radio" name="tabbladen" value="behouden"> Behouden</label>
+                    <label><input type="radio" name="tabbladen" value="aanpassen"> Aanpassen</label>
+                </div>
+                <img src="img/vraag-tabbladen.PNG" class="vraag-foto" alt="De tabbladen op je beheerpagina">
+            </div>
+            <div id="tabbladen-extra" hidden>
+                <label for="tabCodes" class="uitleg">Naam voor Codes</label>
+                <input id="tabCodes" type="text">
+                <label for="tabOefeningen" class="uitleg">Naam voor Oefeningen</label>
+                <input id="tabOefeningen" type="text">
+            </div>
+        </div>
+
+        <div class="vraag">
+            <p>Wat moet er gebeuren als je een oefening verwijdert?</p>
+            <label><input type="radio" name="verwijderen" value="verwijderen"> Echt verwijderen: ze verdwijnt ook bij de cliënten die ze al hebben</label>
+            <label><input type="radio" name="verwijderen" value="verbergen"> Verbergen: nieuwe cliënten krijgen ze niet meer, wie ze al heeft, behoudt ze</label>
+        </div>
+
+        <div class="vraag">
+            <p>Wil je ook een cliënt(code) kunnen verwijderen?</p>
+            <label><input type="radio" name="client-verwijderen" value="ja"> Ja</label>
+            <label><input type="radio" name="client-verwijderen" value="nee"> Nee</label>
+        </div>
+
+        <div class="vraag">
+            <p>Wat wil je bij een code kunnen zien? (meerdere keuzes mogelijk)</p>
+            <label><input type="checkbox" name="per-code" value="aantalToestellen">Op hoeveel toestellen de code al gebruikt wordt (max. 3)</label>
+            <label><input type="checkbox" name="per-code" value="laatstGebruikt">Wanneer de code laatst gebruikt werd</label>
+            <label><input type="checkbox" name="per-code" value="vaakBeluisterd">Hoe vaak er naar de oefeningen geluisterd werd</label>
+            <label><input type="checkbox" name="per-code" value="niets">Niks van dit alles</label>
+        </div>
+
+        <div class="vraag">
+            <p>Is alles op de beheerpagina groot genoeg en duidelijk leesbaar? (bv. de keuzelijst om een oefening te verwijderen)</p>
+            <label><input type="radio" name="grootte" value="ja"> Ja</label>
+            <label><input type="radio" name="grootte" value="nee"> Nee, iets is te klein</label>
+            <div id="grootte-extra" hidden>
+                <label for="grootte-uitleg" class="uitleg">Wat is te klein?</label>
+                <input id="grootte-uitleg" type="text">
+            </div>
+        </div>
+
+        <div class="vraag">
+            <p>Moeten er nog ergens bewegende puntjes toegevoegd worden zodat je ziet dat de app bezig is, zoals bij de knop "Toevoegen"?</p>
+            <label><input type="radio" name="wachten" value="nee"> Nee</label>
+            <label><input type="radio" name="wachten" value="ja"> Ja</label>
+            <div id="wachten-extra" hidden>
+                <label for="wachten-uitleg" class="uitleg">Bij welke knop of welk scherm?</label>
+                <input id="wachten-uitleg" type="text">
+            </div>
+        </div>
+
+        <div class="vraag">
+            <p>Moet er iets op een andere plaats staan op de beheerpagina?</p>
+            <textarea id="plaats" rows="4"></textarea>
+        </div>
+
+        <div class="knoppen">
+            <button id="naar-stap-1">Vorige</button>
+            <button id="naar-stap-3">Volgende</button>
+        </div>
+    </section>
+
+    <section id="stap-3" hidden>
+        <p class="stapnummer">Stap 3 van 4</p>
+        <h2>Kaartjes en praktisch</h2>
+        <div class="vraag">
+            <p>De kaartjes krijgen een kleine aanpassing: de stap voor Android-toestellen wordt duidelijker. Wie drukt de nieuwe kaartjes af?</p>
+            <label><input type="radio" name="kaartjes" value="katleen"> Katleen</label>
+            <label><input type="radio" name="kaartjes" value="wendy"> Wendy</label>
+            <div id="kaartjes-details" hidden>
+                <label for="aantal-kaartjes-uitleg" class="uitleg">Hoeveel kaartjes wil je? (Er staan 10 kaartjes op 1 pagina)</label>
+                <input id="aantal-kaartjes-uitleg" type="number">
+                <label for="dikte-papier-uitleg" class="uitleg">Welke papier dikte?</label>
+                <input id="dikte-papier-uitleg" type="text">
+                <label for="kleur-papier-uitleg" class="uitleg">Welke kleur papier?</label>
+                <input id="kleur-papier-uitleg" type="text">
+            </div>
+        </div>
+
+        <div class="vraag">
+            <p>Is alles op de kaartjes voldoende leesbaar en voldoende groot (bv. het invulvak voor de code)?</p>
+            <label><input type="radio" name="leesbaarheid-kaartjes" value="ja"> Ja</label>
+            <label><input type="radio" name="leesbaarheid-kaartjes" value="nee"> Nee</label>
+            <div id="leesbaarheid-kaartjes-extra" hidden>
+                <label for="leesbaarheid-uitleg" class="uitleg">Welke aanpassingen wil je?</label>
+                <textarea id="leesbaarheid-uitleg" rows="4"></textarea>
+            </div>
+        </div>
+
+        <div class="knoppen">
+            <button id="terug-naar-stap-2">Vorige</button>
+            <button id="naar-stap-4">Volgende</button>
+        </div>
+    </section>
+
+    <section id="stap-4" hidden>
+        <p class="stapnummer">Stap 4 van 4</p>
+        <h2>Overdracht</h2>
+        <div class="vraag">
+            <p>Hoe zetten we alle gegevens over naar jouw Google Drive?</p>
+            <label><input type="radio" name="overdracht" value="samen"> Samen, op een afgesproken moment</label>
+            <label><input type="radio" name="overdracht" value="alleen"> Ik geef jou mijn wachtwoord (mondeling), zodat jij het alleen kan doen</label>
+        </div>
+
+        <div class="vraag">
+            <p>De app staat op dit moment op mijn GitHub. Mag ik als de app volledig klaar is nog eens inloggen op jouw GitHub-account?</p>
+            <label><input type="radio" name="github" value="ja"> Ja</label>
+            <label><input type="radio" name="github" value="nee"> Nee</label>
+        </div>
+
+        <div class="vraag">
+            <p>Heb je nog andere opmerkingen of ideeën?</p>
+            <textarea id="opmerkingen" rows="4"></textarea>
+        </div>
+
+        <div class="knoppen">
+            <button id="terug-naar-stap-3">Vorige</button>
+            <button id="verstuur-knop">Verstuur mijn antwoorden</button>
+        </div>
+    </section>
+
+    <section id="bedankt" hidden>
+        <h2>Bedankt!</h2>
+        <p>Je antwoorden zijn verstuurd. Ik ga ermee aan de slag. Je mag deze pagina nu sluiten.</p>
+    </section>
+
+    <script src="vragen.js"></script>
+</body>
+</html>
