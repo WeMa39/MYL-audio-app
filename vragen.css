@@ -14,13 +14,14 @@ body{
 
 /*Elk label op een eigen regel*/
 .vraag label{
-    display: block; /*Elk label krijgt een eigen regel*/
+    display: flex; /*Elk label krijgt een eigen regel*/
+    align-items: flex-start;
+    gap: 8px;
 }
 
 /*De aanvinkrondjes klein maken*/
 .vraag input[type="radio"], .vraag input[type="checkbox"]{ /*Lees: elke input in een vraag, maar enkel die met type="radio"*/
     width: auto;
-    margin-right: 8pt;
 }
 
 .vraag p{
